@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "407375602384",
+    "project_id": "clinic-9d073",
+    "storage_bucket": "clinic-9d073.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:407375602384:android:cae270dc4e78dfbbc174d5",
+        "android_client_info": {
+          "package_name": "com.example.medical_hub"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "407375602384-jkgfid00pp1gqre2k2j6mhlvmcke845e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBdgN4foKETbwwMWKKug7smX1iehUbNKYs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "407375602384-jkgfid00pp1gqre2k2j6mhlvmcke845e.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

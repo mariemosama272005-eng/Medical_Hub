@@ -1,49 +1,72 @@
 import 'package:flutter/material.dart';
-import '../themes/app_colors.dart';
-import '../themes/app_spacing.dart';
+import 'package:medical_hub/core/themes/app_colors.dart';
+import 'package:medical_hub/core/themes/app_spacing.dart';
 
-class AppTextField extends StatelessWidget {
+class AppTextField extends StatefulWidget {
   const AppTextField({
     super.key,
     required this.controller,
     required this.hint,
-    this.icon,
+    this.prefixIcon,
     this.obscureText = false,
-    this.validator,
     this.keyboardType,
+    this.validator,
+    this.textInputAction,
+    this.onSubmitted,
   });
 
   final TextEditingController controller;
   final String hint;
-  final IconData? icon;
+  final IconData? prefixIcon;
   final bool obscureText;
-  final String? Function(String?)? validator;
   final TextInputType? keyboardType;
+  final String? Function(String?)? validator;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onSubmitted;
+
+  @override
+  State<AppTextField> createState() => _AppTextFieldState();
+}
+
+class _AppTextFieldState extends State<AppTextField> {
+  late bool _hidden = widget.obscureText;
 
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(AppSpacing.radius),
+    borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
     borderSide: BorderSide(color: color),
   );
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      controller: controller,
-      obscureText: obscureText,
-      validator: validator,
-      keyboardType: keyboardType,
+      controller: widget.controller,
+      obscureText: _hidden,
+      keyboardType: widget.keyboardType,
+      validator: widget.validator,
+      textInputAction: widget.textInputAction,
+      onFieldSubmitted: widget.onSubmitted,
+      style: const TextStyle(color: AppColors.textPrimary),
       decoration: InputDecoration(
-        hintText: hint,
+        hintText: widget.hint,
         hintStyle: const TextStyle(color: AppColors.textSecondary),
-        prefixIcon:
-        icon == null ? null : Icon(icon, color: AppColors.textSecondary),
         filled: true,
         fillColor: AppColors.surface,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
-          vertical: 16,
+          vertical: 18,
         ),
-        border: _border(AppColors.border),
+        prefixIcon: widget.prefixIcon == null
+            ? null
+            : Icon(widget.prefixIcon, color: AppColors.textSecondary),
+        suffixIcon: widget.obscureText
+            ? IconButton(
+          icon: Icon(
+            _hidden ? Icons.visibility_off : Icons.visibility,
+            color: AppColors.textSecondary,
+          ),
+          onPressed: () => setState(() => _hidden = !_hidden),
+        )
+            : null,
         enabledBorder: _border(AppColors.border),
         focusedBorder: _border(AppColors.primary),
         errorBorder: _border(AppColors.error),
