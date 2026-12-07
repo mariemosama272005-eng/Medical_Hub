@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Color tokens for the MediCare Admin Panel login experience.
 class LoginPalette {
   LoginPalette._();
 

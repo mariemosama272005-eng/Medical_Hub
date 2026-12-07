@@ -1,12 +1,12 @@
 class AppRoutes {
   AppRoutes._();
 
-  static const login = '/login';
-  static const dashboard = '/dashboard';
-  static const doctors = '/doctors';
-  static const patients = '/patients';
-  static const appointments = '/appointments';
-  static const departments = '/departments';
-  static const reports = '/reports';
-  static const settings = '/settings';
+  static const String login = '/login';
+  static const String dashboard = '/dashboard';
+  static const  String doctors = '/doctors';
+  static const String patients = '/patients';
+  static const String appointments = '/appointments';
+  static const String departments = '/departments';
+  static const String reports = '/reports';
+  static const String settings = '/settings';
 }

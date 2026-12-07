@@ -9,6 +9,9 @@ import 'package:medical_hub/feature/admin/shell/ui/admin_shell.dart';
 import 'package:medical_hub/feature/admin/shell/ui/widgets/page_placeholder.dart';
 import 'package:medical_hub/feature/admin/patients/ui/patients_screen.dart';
 import 'package:medical_hub/feature/admin/appointments/ui/appointments_screen.dart';
+import 'package:medical_hub/feature/admin/departments/ui/departments_screen.dart';
+import 'package:medical_hub/feature/admin/reports/ui/reports_screen.dart';
+import 'package:medical_hub/feature/admin/settings/ui/settings_screen.dart';
 
 Page<void> _page(Widget child) => NoTransitionPage(child: child);
 
@@ -49,15 +52,15 @@ final GoRouter appRouter = GoRouter(
         ),
         GoRoute(
           path: AppRoutes.departments,
-          pageBuilder: (c, s) => _page(const PagePlaceholder('Departments')),
+          pageBuilder: (c, s) => _page(const DepartmentsScreen()),
         ),
         GoRoute(
           path: AppRoutes.reports,
-          pageBuilder: (c, s) => _page(const PagePlaceholder('Reports')),
+          pageBuilder: (c, s) => _page(const ReportsScreen()),
         ),
         GoRoute(
           path: AppRoutes.settings,
-          pageBuilder: (c, s) => _page(const PagePlaceholder('Settings')),
+          pageBuilder: (c, s) => _page(const SettingsScreen()),
         ),
       ],
     ),

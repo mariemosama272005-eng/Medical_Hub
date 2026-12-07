@@ -2,6 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:medical_hub/core/themes/app_colors.dart';
 import 'package:medical_hub/core/themes/app_spacing.dart';
+import 'package:medical_hub/feature/admin/search/ui/global_search_bar.dart';
+import 'package:medical_hub/feature/admin/notifications/ui/notifications_bell.dart';
 
 class AdminTopBar extends StatelessWidget {
   const AdminTopBar({
@@ -41,29 +43,9 @@ class AdminTopBar extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          SizedBox(
-            width: 300,
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search...',
-                hintStyle: const TextStyle(color: AppColors.textSecondary),
-                prefixIcon:
-                const Icon(Icons.search, color: AppColors.textSecondary),
-                filled: true,
-                fillColor: AppColors.background,
-                contentPadding: EdgeInsets.zero,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppSpacing.radius),
-                  borderSide: BorderSide.none,
-                ),
-              ),
-            ),
-          ),
+          const SizedBox(width: 300, child: GlobalSearchBar()),
           const SizedBox(width: AppSpacing.md),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.notifications_none, color: AppColors.navy),
-          ),
+          const NotificationsBell(),
           const SizedBox(width: AppSpacing.sm),
           CircleAvatar(
             radius: 18,

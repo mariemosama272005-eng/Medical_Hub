@@ -8,7 +8,6 @@ class AppointmentsRepository {
 
   final CollectionReference<Map<String, dynamic>> _col;
 
-  /// الأحدث الأول، والترتيب هنا عشان ما نحتاجش index
   Stream<List<Appointment>> watchAppointments() {
     return _col.snapshots().map((snap) {
       final list = snap.docs.map(Appointment.fromDoc).toList();

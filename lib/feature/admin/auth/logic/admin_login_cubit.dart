@@ -32,21 +32,8 @@ class AdminLoginCubit extends Cubit<AdminLoginState> {
     }
   }
 
-  Future<void> loginWithApple() async {
-    if (state is AdminLoginLoading) return;
-    emit(const AdminLoginLoading(method: AdminAuthMethod.apple));
-    try {
-      await _repo.loginWithApple();
-      emit(const AdminLoginSuccess());
-    } catch (e) {
-      debugPrint('APPLE LOGIN ERROR: $e');
-      emit(AdminLoginFailure(e is String ? e : 'Apple sign-in failed.'));
-    }
-  }
-
-  Future<void> sendPasswordReset(String email) async {
-    await _repo.sendPasswordResetEmail(email);
-  }
+  Future<void> sendPasswordReset(String email) =>
+      _repo.sendPasswordResetEmail(email);
 
   void clearError() {
     if (state is AdminLoginFailure) {

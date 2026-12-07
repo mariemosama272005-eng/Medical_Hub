@@ -1,7 +1,6 @@
 enum AdminAuthMethod {
   email,
   google,
-  apple,
 }
 
 sealed class AdminLoginState {

@@ -1,11 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:medical_hub/core/routes/app_router.dart';
+import 'package:medical_hub/core/routes/app_routes.dart';
 import 'package:medical_hub/core/themes/app_colors.dart';
 import 'package:medical_hub/core/themes/app_spacing.dart';
-
-import '../../../../../core/routes/app_routes.dart';
 
 class SidebarItem {
   const SidebarItem(this.label, this.icon, this.route);
@@ -25,6 +23,34 @@ const sidebarItems = <SidebarItem>[
   SidebarItem('Reports', Icons.bar_chart_outlined, AppRoutes.reports),
   SidebarItem('Settings', Icons.settings_outlined, AppRoutes.settings),
 ];
+
+Future<void> _confirmLogout(BuildContext context) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('Log out?'),
+      content: const Text('Are you sure you want to log out?'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: const Text(
+            'Log out',
+            style: TextStyle(color: AppColors.error),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  if (ok != true) return;
+
+  await FirebaseAuth.instance.signOut();
+  if (context.mounted) context.go(AppRoutes.login);
+}
 
 class AdminSidebar extends StatelessWidget {
   const AdminSidebar({
@@ -48,7 +74,6 @@ class AdminSidebar extends StatelessWidget {
         horizontal: AppSpacing.sm + 4,
         vertical: AppSpacing.lg,
       ),
-      decoration: null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -66,10 +91,7 @@ class AdminSidebar extends StatelessWidget {
             item: const SidebarItem('Logout', Icons.logout, AppRoutes.login),
             selected: false,
             collapsed: collapsed,
-            onTap: () async {
-              await FirebaseAuth.instance.signOut();
-              if (context.mounted) context.go(AppRoutes.login);
-            },
+            onTap: () => _confirmLogout(context),
           ),
         ],
       ),

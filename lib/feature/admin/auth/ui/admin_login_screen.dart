@@ -80,9 +80,9 @@ class _LoginViewState extends State<_LoginView>
     setState(() => _resetSuccessMessage = null);
     if (_formKey.currentState!.validate()) {
       context.read<AdminLoginCubit>().login(
-            _emailController.text,
-            _passwordController.text,
-          );
+        _emailController.text,
+        _passwordController.text,
+      );
     }
   }
 
@@ -90,12 +90,6 @@ class _LoginViewState extends State<_LoginView>
     FocusScope.of(context).unfocus();
     setState(() => _resetSuccessMessage = null);
     context.read<AdminLoginCubit>().loginWithGoogle();
-  }
-
-  void _submitAppleLogin() {
-    FocusScope.of(context).unfocus();
-    setState(() => _resetSuccessMessage = null);
-    context.read<AdminLoginCubit>().loginWithApple();
   }
 
   Future<void> _openForgotPasswordDialog() async {
@@ -114,7 +108,7 @@ class _LoginViewState extends State<_LoginView>
     if (sentEmail != null && mounted) {
       setState(() {
         _resetSuccessMessage =
-            'Password reset email sent to $sentEmail. Please check your inbox.';
+        'Password reset email sent to $sentEmail. Please check your inbox.';
       });
     }
   }
@@ -141,9 +135,9 @@ class _LoginViewState extends State<_LoginView>
               builder: (context, state) {
                 final isBusy = state is AdminLoginLoading;
                 final activeMethod =
-                    state is AdminLoginLoading ? state.method : null;
+                state is AdminLoginLoading ? state.method : null;
                 final errorMessage =
-                    state is AdminLoginFailure ? state.message : null;
+                state is AdminLoginFailure ? state.message : null;
 
                 return Center(
                   child: SingleChildScrollView(
@@ -187,13 +181,13 @@ class _LoginViewState extends State<_LoginView>
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
+                                  CrossAxisAlignment.stretch,
                                   children: [
                                     const LoginHeader(),
                                     const SizedBox(height: 28),
                                     AnimatedSize(
                                       duration:
-                                          const Duration(milliseconds: 220),
+                                      const Duration(milliseconds: 220),
                                       curve: Curves.easeOut,
                                       child: Column(
                                         children: [
@@ -212,8 +206,8 @@ class _LoginViewState extends State<_LoginView>
                                               message: _resetSuccessMessage!,
                                               isError: false,
                                               onDismiss: () => setState(
-                                                () =>
-                                                    _resetSuccessMessage = null,
+                                                    () =>
+                                                _resetSuccessMessage = null,
                                               ),
                                             ),
                                             const SizedBox(height: 18),
@@ -230,7 +224,7 @@ class _LoginViewState extends State<_LoginView>
                                           AdminAuthMethod.email,
                                       onSubmit: _submitEmailLogin,
                                       onForgotPassword:
-                                          _openForgotPasswordDialog,
+                                      _openForgotPasswordDialog,
                                       onFieldChanged: () {
                                         if (errorMessage != null) {
                                           context
@@ -244,10 +238,7 @@ class _LoginViewState extends State<_LoginView>
                                       isBusy: isBusy,
                                       isGoogleLoading: activeMethod ==
                                           AdminAuthMethod.google,
-                                      isAppleLoading: activeMethod ==
-                                          AdminAuthMethod.apple,
                                       onGooglePressed: _submitGoogleLogin,
-                                      onApplePressed: _submitAppleLogin,
                                     ),
                                   ],
                                 ),
@@ -355,7 +346,7 @@ class _StatusBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final bg = isError ? LoginPalette.errorBg : LoginPalette.successBg;
     final border =
-        isError ? LoginPalette.errorBorder : LoginPalette.successBorder;
+    isError ? LoginPalette.errorBorder : LoginPalette.successBorder;
     final fg = isError ? LoginPalette.error : LoginPalette.success;
 
     return Container(

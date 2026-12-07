@@ -25,6 +25,7 @@ class Appointment {
     this.patientId = '',
     this.specialty = '',
     this.date,
+    this.createdAt,
     this.status = AppointmentStatus.pending,
     this.price = 0,
   });
@@ -35,12 +36,14 @@ class Appointment {
   final String patientId;
   final String specialty;
   final DateTime? date;
+  final DateTime? createdAt;
   final AppointmentStatus status;
   final double price;
 
   factory Appointment.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? {};
     final rawDate = d['date'];
+    final rawCreated = d['createdAt'];
     return Appointment(
       id: doc.id,
       patientName: (d['patientName'] ?? '') as String,
@@ -48,6 +51,7 @@ class Appointment {
       patientId: (d['patientId'] ?? '') as String,
       specialty: (d['specialty'] ?? '') as String,
       date: rawDate is Timestamp ? rawDate.toDate() : null,
+      createdAt: rawCreated is Timestamp ? rawCreated.toDate() : null,
       status: AppointmentStatus.parse(d['status'] as String?),
       price: ((d['price'] as num?) ?? 0).toDouble(),
     );

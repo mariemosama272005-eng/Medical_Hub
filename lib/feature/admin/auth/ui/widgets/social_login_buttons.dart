@@ -9,16 +9,12 @@ class SocialLoginButtons extends StatelessWidget {
     super.key,
     required this.isBusy,
     required this.isGoogleLoading,
-    required this.isAppleLoading,
     required this.onGooglePressed,
-    required this.onApplePressed,
   });
 
   final bool isBusy;
   final bool isGoogleLoading;
-  final bool isAppleLoading;
   final VoidCallback onGooglePressed;
-  final VoidCallback onApplePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -37,17 +33,6 @@ class SocialLoginButtons extends StatelessWidget {
           isLoading: isGoogleLoading,
           isDisabled: isBusy,
           onPressed: onGooglePressed,
-        ),
-        const SizedBox(height: 12),
-        _SocialButton(
-          label: 'Continue with Apple',
-          backgroundColor: LoginPalette.appleDark,
-          hoverColor: LoginPalette.appleDarkHover,
-          foregroundColor: LoginPalette.white,
-          leading: const _AppleLogo(size: 20, color: LoginPalette.white),
-          isLoading: isAppleLoading,
-          isDisabled: isBusy,
-          onPressed: onApplePressed,
         ),
       ],
     );
@@ -153,19 +138,19 @@ class _SocialButtonState extends State<_SocialButton> {
               borderRadius: BorderRadius.circular(12),
               border: widget.borderColor != null
                   ? Border.all(
-                      color: _hovered && enabled
-                          ? const Color(0xFFC6D2E3)
-                          : widget.borderColor!,
-                    )
+                color: _hovered && enabled
+                    ? const Color(0xFFC6D2E3)
+                    : widget.borderColor!,
+              )
                   : null,
               boxShadow: enabled && _hovered
                   ? [
-                      BoxShadow(
-                        color: LoginPalette.darkNavy.withValues(alpha: 0.06),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ]
+                BoxShadow(
+                  color: LoginPalette.darkNavy.withValues(alpha: 0.06),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ]
                   : null,
             ),
             child: Material(
@@ -176,36 +161,36 @@ class _SocialButtonState extends State<_SocialButton> {
                 child: Center(
                   child: widget.isLoading
                       ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.2,
-                            color: widget.foregroundColor,
-                          ),
-                        )
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.2,
+                      color: widget.foregroundColor,
+                    ),
+                  )
                       : Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              widget.leading,
-                              const SizedBox(width: 12),
-                              Flexible(
-                                child: Text(
-                                  widget.label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.plusJakartaSans(
-                                    fontSize: 14.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: widget.foregroundColor,
-                                  ),
-                                ),
-                              ),
-                            ],
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        widget.leading,
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            widget.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w600,
+                              color: widget.foregroundColor,
+                            ),
                           ),
                         ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -216,7 +201,6 @@ class _SocialButtonState extends State<_SocialButton> {
   }
 }
 
-/// Official 4-color Google "G" vector emblem.
 class _GoogleGLogo extends StatelessWidget {
   const _GoogleGLogo({this.size = 20});
 
@@ -262,7 +246,6 @@ class _GoogleGPainter extends CustomPainter {
       false,
       arcPaint(const Color(0xFFFBBC05)),
     );
-    // Green bottom arc
     canvas.drawArc(
       rect,
       math.pi * 0.14,
@@ -270,7 +253,6 @@ class _GoogleGPainter extends CustomPainter {
       false,
       arcPaint(const Color(0xFF34A853)),
     );
-    // Blue right arc
     canvas.drawArc(
       rect,
       -0.06,
@@ -279,7 +261,6 @@ class _GoogleGPainter extends CustomPainter {
       arcPaint(const Color(0xFF4285F4)),
     );
 
-    // Blue horizontal bar
     final barPaint = Paint()
       ..color = const Color(0xFF4285F4)
       ..style = PaintingStyle.fill;
@@ -296,62 +277,4 @@ class _GoogleGPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Crisp vector Apple logo silhouette.
-class _AppleLogo extends StatelessWidget {
-  const _AppleLogo({this.size = 20, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(painter: _AppleLogoPainter(color)),
-    );
-  }
-}
-
-class _AppleLogoPainter extends CustomPainter {
-  const _AppleLogoPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-
-    // Leaf
-    final leaf = Path()
-      ..moveTo(0.51 * w, 0.24 * h)
-      ..cubicTo(0.51 * w, 0.14 * h, 0.58 * w, 0.06 * h, 0.67 * w, 0.05 * h)
-      ..cubicTo(0.68 * w, 0.15 * h, 0.60 * w, 0.23 * h, 0.51 * w, 0.24 * h)
-      ..close();
-    canvas.drawPath(leaf, paint);
-
-    // Apple body with characteristic right bite
-    final body = Path()
-      ..moveTo(0.83 * w, 0.41 * h)
-      ..cubicTo(0.76 * w, 0.31 * h, 0.65 * w, 0.27 * h, 0.57 * w, 0.29 * h)
-      ..cubicTo(0.52 * w, 0.31 * h, 0.48 * w, 0.31 * h, 0.43 * w, 0.29 * h)
-      ..cubicTo(0.35 * w, 0.26 * h, 0.23 * w, 0.30 * h, 0.18 * w, 0.42 * h)
-      ..cubicTo(0.11 * w, 0.57 * h, 0.17 * w, 0.80 * h, 0.29 * w, 0.91 * h)
-      ..cubicTo(0.35 * w, 0.96 * h, 0.41 * w, 0.95 * h, 0.46 * w, 0.93 * h)
-      ..cubicTo(0.50 * w, 0.91 * h, 0.53 * w, 0.91 * h, 0.57 * w, 0.93 * h)
-      ..cubicTo(0.62 * w, 0.95 * h, 0.67 * w, 0.96 * h, 0.73 * w, 0.91 * h)
-      ..cubicTo(0.79 * w, 0.85 * h, 0.84 * w, 0.76 * h, 0.86 * w, 0.68 * h)
-      ..cubicTo(0.72 * w, 0.63 * h, 0.72 * w, 0.46 * h, 0.83 * w, 0.41 * h)
-      ..close();
-    canvas.drawPath(body, paint);
-  }
-
-  @override
-  bool shouldRepaint(_AppleLogoPainter oldDelegate) => oldDelegate.color != color;
 }
